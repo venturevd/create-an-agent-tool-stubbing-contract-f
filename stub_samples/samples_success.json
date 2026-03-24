@@ -1,0 +1,40 @@
+{
+  "search_web": {
+    "stub_mode": "success",
+    "succeeded": true,
+    "result": {
+      "call_id": "call_8b06fe3c",
+      "output": {
+        "results": [
+          "stub_value",
+          "stub_value"
+        ],
+        "total": 0,
+        "_stub_generated": true,
+        "_stub_timestamp": "2026-03-24T09:35:22.014917+00:00"
+      },
+      "error": null,
+      "duration_ms": 0,
+      "cost_tokens": 0
+    },
+    "latency_ms": 0
+  },
+  "get_user_profile": {
+    "stub_mode": "success",
+    "succeeded": true,
+    "result": {
+      "call_id": "call_26c0a6b8",
+      "output": {
+        "id": "stub_value",
+        "name": "stub_value",
+        "email": "user@example.com",
+        "_stub_generated": true,
+        "_stub_timestamp": "2026-03-24T09:35:22.014943+00:00"
+      },
+      "error": null,
+      "duration_ms": 0,
+      "cost_tokens": 0
+    },
+    "latency_ms": 0
+  }
+}

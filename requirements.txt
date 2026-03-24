@@ -1,0 +1,4 @@
+# Optional: agent-tool-spec for advanced ToolSpec integration
+# agent-tool-spec>=0.1.0
+
+# This harness uses Python stdlib only. No pip packages required.

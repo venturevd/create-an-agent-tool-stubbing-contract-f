@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "search_web",
+      "description": "Search the web for current information",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "Search query"}
+        },
+        "required": ["query"]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "total": {"type": "integer"}
+        },
+        "required": ["results"]
+      }
+    },
+    {
+      "name": "get_user_profile",
+      "description": "Get profile data for a user",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "user_id": {"type": "string"}
+        },
+        "required": ["user_id"]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "email": {"type": "string", "format": "email"}
+        },
+        "required": ["id", "name"]
+      }
+    }
+  ]
+}

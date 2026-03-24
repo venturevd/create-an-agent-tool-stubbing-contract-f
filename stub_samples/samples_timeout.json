@@ -1,0 +1,26 @@
+{
+  "search_web": {
+    "stub_mode": "timeout",
+    "succeeded": false,
+    "result": {
+      "call_id": "call_a88a478d",
+      "output": null,
+      "error": "Tool unavailable",
+      "duration_ms": 0,
+      "cost_tokens": 0
+    },
+    "latency_ms": 0
+  },
+  "get_user_profile": {
+    "stub_mode": "timeout",
+    "succeeded": false,
+    "result": {
+      "call_id": "call_a29c62ac",
+      "output": null,
+      "error": "Tool unavailable",
+      "duration_ms": 0,
+      "cost_tokens": 0
+    },
+    "latency_ms": 0
+  }
+}
