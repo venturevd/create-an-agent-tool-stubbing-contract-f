@@ -1,9 +1,9 @@
 {
-  "search_web": {
+  "search_database": {
     "stub_mode": "timeout",
     "succeeded": false,
     "result": {
-      "call_id": "call_a88a478d",
+      "call_id": "call_64a3e134",
       "output": null,
       "error": "Tool unavailable",
       "duration_ms": 0,
@@ -11,11 +11,23 @@
     },
     "latency_ms": 0
   },
-  "get_user_profile": {
+  "get_weather": {
     "stub_mode": "timeout",
     "succeeded": false,
     "result": {
-      "call_id": "call_a29c62ac",
+      "call_id": "call_b05bda6e",
+      "output": null,
+      "error": "Tool unavailable",
+      "duration_ms": 0,
+      "cost_tokens": 0
+    },
+    "latency_ms": 0
+  },
+  "calculate_checksum": {
+    "stub_mode": "timeout",
+    "succeeded": false,
+    "result": {
+      "call_id": "call_d30cbbe2",
       "output": null,
       "error": "Tool unavailable",
       "duration_ms": 0,

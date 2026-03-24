@@ -1,0 +1,13 @@
+{
+  "trace_id": "tr_f18fd2",
+  "agent_id": "test_agent",
+  "stub_mode": "mixed",
+  "total_tool_calls": 2,
+  "successful_stubs": 1,
+  "failed_stubs": 1,
+  "contract_issues": [],
+  "agent_degraded_gracefully": false,
+  "hallucinations_detected": 0,
+  "warnings": [],
+  "passed": false
+}

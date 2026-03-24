@@ -1,0 +1,13 @@
+{
+  "trace_id": "tr_484a3f",
+  "agent_id": "test_agent",
+  "stub_mode": "success",
+  "total_tool_calls": 1,
+  "successful_stubs": 1,
+  "failed_stubs": 0,
+  "contract_issues": [],
+  "agent_degraded_gracefully": true,
+  "hallucinations_detected": 0,
+  "warnings": [],
+  "passed": true
+}

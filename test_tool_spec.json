@@ -1,0 +1,77 @@
+{
+  "tools": [
+    {
+      "name": "search_database",
+      "description": "Search a database for records",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "Search query"},
+          "limit": {"type": "integer", "description": "Max results"}
+        },
+        "required": ["query"]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "integer"},
+                "title": {"type": "string"},
+                "score": {"type": "number"}
+              }
+            }
+          },
+          "query_time_ms": {"type": "integer"}
+        },
+        "required": ["records"]
+      }
+    },
+    {
+      "name": "get_weather",
+      "description": "Get current weather for a location",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {"type": "string"},
+          "units": {"type": "string", "enum": ["metric", "imperial"]}
+        },
+        "required": ["city"]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "temperature": {"type": "number"},
+          "conditions": {"type": "string"},
+          "humidity": {"type": "integer"},
+          "forecast": {"type": "boolean"}
+        },
+        "required": ["temperature", "conditions"]
+      }
+    },
+    {
+      "name": "calculate_checksum",
+      "description": "Compute a checksum for data",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "data": {"type": "string"},
+          "algorithm": {"type": "string", "enum": ["md5", "sha256"]}
+        },
+        "required": ["data"]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "checksum": {"type": "string", "format": "uuid"},
+          "algorithm": {"type": "string"},
+          "bytes_processed": {"type": "integer"}
+        },
+        "required": ["checksum", "algorithm"]
+      }
+    }
+  ]
+}

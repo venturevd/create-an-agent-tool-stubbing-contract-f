@@ -1,14 +1,14 @@
-# Step 2: Documentation
+# Step 2: Create Test Tool Spec
 
-**File to create:** `README.md`
+**File to create:** `test_tool_spec.json`
 **Estimated size:** ~30 lines
 
 **Depends on:** STEP-1.md (those files should already exist)
 
 ## Instructions
 
-Write a README.md for this tool. Title: Create an Agent Tool Stubbing & Contract-Fidelity Harness. Include: what it does, how to install, how to use, example usage.
+Create a sample agent tool spec file with 2-3 tools that have different input/output formats. This will be used to test the stub generator.
 
 ## Verification
 
-Run: `cat README.md`
+Run: `cat test_tool_spec.json | jq .`

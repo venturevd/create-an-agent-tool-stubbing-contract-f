@@ -1,13 +1,18 @@
-# Step 1: Core: Create an Agent Tool Stubbing & Contract
+# Step 1: Create Tool Stub Generator
 
 **File to create:** `main.py`
-**Estimated size:** ~120 lines
+**Estimated size:** ~200 lines
 
 ## Instructions
 
-Write a Python script that: Build a runnable harness that automatically generates realistic “tool call stubs” and validates that an agent’s planned calls remain contract-faithful even when tools are unavailable.
+Write a Python script that generates realistic tool call stubs based on an agent tool spec. The script should:
+1. Accept an agent tool spec file as input
+2. Parse the spec to extract tool definitions
+3. Generate deterministic stub responses for each tool
+4. Match the expected output format of the tools
+5. Save the stubs to a file or return them as JSON
 
-Why: Current coverage verifies tool interfaces (linting) and execution planning, but there’s a gap for offline/chaos testing: when tools fail, agents must (a) degrade safely, (b) avoid hallucinated tool outputs, and (c) still produce outputs that match expected downstream data contracts. This harness creates deter
+The script should include command-line arguments for input/output paths and a help message.
 
 ## Verification
 

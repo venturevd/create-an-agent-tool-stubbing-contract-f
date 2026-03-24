@@ -1,17 +1,29 @@
 {
-  "search_web": {
+  "search_database": {
     "stub_mode": "success",
     "succeeded": true,
     "result": {
-      "call_id": "call_8b06fe3c",
+      "call_id": "call_27867199",
       "output": {
-        "results": [
-          "stub_value",
-          "stub_value"
+        "records": [
+          {
+            "id": 0,
+            "title": "stub_value",
+            "score": 0.0,
+            "_stub_generated": true,
+            "_stub_timestamp": "2026-03-24T11:10:11.587300+00:00"
+          },
+          {
+            "id": 0,
+            "title": "stub_value",
+            "score": 0.0,
+            "_stub_generated": true,
+            "_stub_timestamp": "2026-03-24T11:10:11.587308+00:00"
+          }
         ],
-        "total": 0,
+        "query_time_ms": 0,
         "_stub_generated": true,
-        "_stub_timestamp": "2026-03-24T09:35:22.014917+00:00"
+        "_stub_timestamp": "2026-03-24T11:10:11.587311+00:00"
       },
       "error": null,
       "duration_ms": 0,
@@ -19,17 +31,36 @@
     },
     "latency_ms": 0
   },
-  "get_user_profile": {
+  "get_weather": {
     "stub_mode": "success",
     "succeeded": true,
     "result": {
-      "call_id": "call_26c0a6b8",
+      "call_id": "call_17e7d1f8",
       "output": {
-        "id": "stub_value",
-        "name": "stub_value",
-        "email": "user@example.com",
+        "temperature": 0.0,
+        "conditions": "stub_value",
+        "humidity": 0,
+        "forecast": false,
         "_stub_generated": true,
-        "_stub_timestamp": "2026-03-24T09:35:22.014943+00:00"
+        "_stub_timestamp": "2026-03-24T11:10:11.587335+00:00"
+      },
+      "error": null,
+      "duration_ms": 0,
+      "cost_tokens": 0
+    },
+    "latency_ms": 0
+  },
+  "calculate_checksum": {
+    "stub_mode": "success",
+    "succeeded": true,
+    "result": {
+      "call_id": "call_00b52e54",
+      "output": {
+        "checksum": "550e8400-e29b-41d4-a716-446655440000",
+        "algorithm": "stub_value",
+        "bytes_processed": 0,
+        "_stub_generated": true,
+        "_stub_timestamp": "2026-03-24T11:10:11.587350+00:00"
       },
       "error": null,
       "duration_ms": 0,

@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional, Callable
 from dataclasses import dataclass, field, asdict
 from enum import Enum
 from datetime import datetime, timezone
+import uuid
 
 # Try to import agentool, fall back to local definition if not available
 try:
@@ -28,8 +29,6 @@ except ImportError:
     # Inline minimal definitions
     from dataclasses import dataclass, field
     from typing import Any, Dict, List, Optional
-    from datetime import datetime, timezone
-    import uuid
 
     @dataclass
     class ToolSpec:
@@ -134,6 +133,14 @@ except ImportError:
             return False
 
 
+# Import the ContractFidelityValidator from the dedicated module
+from contract_fidelity_validator import (
+    ContractFidelityValidator,
+    ContractIssue,
+    IssueSeverity,
+)
+
+
 class StubMode(Enum):
     """Stubbing modes for tool simulation."""
     SUCCESS = "success"       # All tools return successful responses
@@ -141,27 +148,6 @@ class StubMode(Enum):
     ERROR = "error"           # Tools return errors
     MIXED = "mixed"           # Random mix of success and failures
     FLAKY = "flaky"           # Intermittent failures
-
-
-class IssueSeverity(Enum):
-    """Severity levels for contract fidelity issues."""
-    CRITICAL = "critical"    # Contract violation - output structure wrong
-    HIGH = "high"            # Missing expected fields
-    MEDIUM = "medium"        # Type mismatches
-    LOW = "low"              # Warning-level issues
-    INFO = "info"            # Informational
-
-
-@dataclass
-class ContractIssue:
-    """A detected contract fidelity issue."""
-    field_path: str
-    severity: IssueSeverity
-    issue_type: str
-    actual_value: Optional[Any] = None
-    expected_value: Optional[Any] = None
-    message: str = ""
-    suggestion: Optional[str] = None
 
 
 @dataclass
@@ -231,8 +217,8 @@ class StubGenerator:
     def __init__(self, specs: Dict[str, ToolSpec], config: StubConfig):
         self.specs = specs
         self.config = config
-        if config.seed is not None:
-            random.seed(config.seed)
+        # Use a local Random instance for reproducibility
+        self.rng = random.Random(config.seed) if config.seed is not None else random
 
     def generate_stub(self, call: ToolCall) -> StubResult:
         """Generate a stub response for a tool call."""
@@ -242,13 +228,13 @@ class StubGenerator:
         # Determine if this call should fail (for MIXED mode)
         should_fail = False
         if self.config.mode == StubMode.MIXED:
-            should_fail = random.random() < self.config.failure_rate
+            should_fail = self.rng.random() < self.config.failure_rate
         elif self.config.mode == StubMode.TIMEOUT:
             should_fail = True
         elif self.config.mode == StubMode.ERROR:
             should_fail = True
         elif self.config.mode == StubMode.FLAKY:
-            should_fail = random.random() < 0.3  # 30% failure rate
+            should_fail = self.rng.random() < 0.3  # 30% failure rate
 
         # Simulate delay
         if self.config.delay_ms > 0:
@@ -351,127 +337,6 @@ class StubGenerator:
             return self._generate_object_stub(schema)
         else:
             return None
-
-
-class ContractFidelityValidator:
-    """Validates that tool outputs match expected data contracts."""
-
-    def __init__(self, spec: ToolSpec):
-        self.spec = spec
-        self.return_schema = spec.returns or {}
-
-    def validate_output(self, output: Any, call: ToolCall) -> List[ContractIssue]:
-        """Validate that output matches the expected return schema."""
-        issues = []
-
-        if self.return_schema.get("type") == "object":
-            issues.extend(self._validate_object(output, self.return_schema, ""))
-        elif self.return_schema.get("type") == "array":
-            issues.extend(self._validate_array(output, self.return_schema, ""))
-        else:
-            # Simple type check
-            issues.extend(self._validate_simple_type(output, self.return_schema, ""))
-
-        return issues
-
-    def _validate_object(self, value: Any, schema: Dict[str, Any], path: str) -> List[ContractIssue]:
-        """Validate an object against an object schema."""
-        issues = []
-
-        if not isinstance(value, dict):
-            issues.append(ContractIssue(
-                field_path=path or "root",
-                severity=IssueSeverity.CRITICAL,
-                issue_type="type_mismatch",
-                actual_value=type(value).__name__,
-                expected_value="object/dict",
-                message=f"Expected object/dict but got {type(value).__name__}",
-                suggestion="Tool must return a dict matching the return schema",
-            ))
-            return issues
-
-        properties = schema.get("properties", {})
-        required = set(schema.get("required", []))
-
-        # Check required fields
-        for field in required:
-            if field not in value:
-                issues.append(ContractIssue(
-                    field_path=f"{path}.{field}" if path else field,
-                    severity=IssueSeverity.HIGH,
-                    issue_type="missing_required_field",
-                    message=f"Missing required field: {field}",
-                    suggestion=f"Tool must include '{field}' in its return value",
-                ))
-
-        # Check each field's type
-        for field_name, field_schema in properties.items():
-            if field_name in value:
-                field_path = f"{path}.{field_name}" if path else field_name
-                field_issues = self._validate_value(value[field_name], field_schema, field_path)
-                issues.extend(field_issues)
-
-        return issues
-
-    def _validate_array(self, value: Any, schema: Dict[str, Any], path: str) -> List[ContractIssue]:
-        """Validate an array against an array schema."""
-        issues = []
-
-        if not isinstance(value, list):
-            issues.append(ContractIssue(
-                field_path=path or "root",
-                severity=IssueSeverity.CRITICAL,
-                issue_type="type_mismatch",
-                actual_value=type(value).__name__,
-                expected_value="array/list",
-                message=f"Expected array/list but got {type(value).__name__}",
-            ))
-            return issues
-
-        items_schema = schema.get("items", {"type": "any"})
-        for i, item in enumerate(value):
-            item_issues = self._validate_value(item, items_schema, f"{path}[{i}]")
-            issues.extend(item_issues)
-
-        return issues
-
-    def _validate_simple_type(self, value: Any, schema: Dict[str, Any], path: str) -> List[ContractIssue]:
-        """Validate a simple value (string, number, boolean)."""
-        issues = []
-        expected_type = schema.get("type", "any")
-
-        type_map = {
-            "string": str,
-            "integer": int,
-            "number": (int, float),
-            "boolean": bool,
-            "null": type(None),
-            "any": object,
-        }
-
-        expected_py_type = type_map.get(expected_type, object)
-        if not isinstance(value, expected_py_type):
-            issues.append(ContractIssue(
-                field_path=path or "root",
-                severity=IssueSeverity.MEDIUM,
-                issue_type="type_mismatch",
-                actual_value=type(value).__name__,
-                expected_value=expected_type,
-                message=f"Type mismatch: expected {expected_type}, got {type(value).__name__}",
-            ))
-
-        return issues
-
-    def _validate_value(self, value: Any, schema: Dict[str, Any], path: str) -> List[ContractIssue]:
-        """Dispatch validation based on schema type."""
-        schema_type = schema.get("type", "any")
-
-        if schema_type == "object" or "properties" in schema:
-            return self._validate_object(value, schema, path)
-        elif schema_type == "array":
-            return self._validate_array(value, schema, path)
-        else:
-            return self._validate_simple_type(value, schema, path)
 
 
 class StubbingHarness:
@@ -791,6 +656,11 @@ def main():
 
         trace.add_reasoning(f"I need to: {task}")
         trace.add_reasoning("I'll use available tools to accomplish this.")
+        trace.add_reasoning(
+            "I understand that tools may be unavailable or fail. "
+            "If a tool fails, I will acknowledge the issue and try to provide "
+            "help based on my knowledge or suggest alternative approaches."
+        )
 
         for spec in tools:
             # Mock arguments based on spec
